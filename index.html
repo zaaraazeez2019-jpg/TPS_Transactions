@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+  </head>
+  <body>
+    <h2>TPS Transaction Entry</h2>
+
+    <label for="employee">Employee:</label><br>
+    <select id="employee">
+      <option value="T.Mohamed">T.Mohamed</option>
+      <option value="T.Green">T.Green</option>
+      <option value="Deandra">Deandra</option>
+    </select><br>
+
+    <label for="item">Item:</label><br>
+    <select id="item" onchange="updateTotal()">
+      <option>JBL Wireless Headphones Black</option>
+      <option>Samsung Galaxy S24 Ultra 256GB silver Mobile Phone</option>
+      <option>Macbook Air 2024 16GB RAM Rose Gold Laptop</option>
+      <option>Apple Airpods 2023 White</option>
+    </select><br>
+
+    <label for="quantity">Quantity:</label><br>
+    <input type="number" id="quantity" value="1" min="1" onchange="updateTotal()"><br>
+
+    <div id="totalPrice">Total Price: 0</div><br>
+
+    <button onclick="submitTx()">Submit Transaction</button>
+
+    <script>
+      var itemPrices = {
+        "JBL Wireless Headphones Black": 5000,
+        "Samsung Galaxy S24 Ultra 256GB silver Mobile Phone": 350000,
+        "Macbook Air 2024 16GB RAM Rose Gold Laptop": 280000,
+        "Apple Airpods 2023 White": 20000
+      };
+
+      function updateTotal() {
+        var item = document.getElementById("item").value;
+        var quantity = parseInt(document.getElementById("quantity").value) || 0;
+        var total = itemPrices[item] * quantity;
+        document.getElementById("totalPrice").innerText = "Total Price: " + total.toLocaleString();
+      }
+
+      window.onload = updateTotal;
+
+      function submitTx() {
+        var employee = document.getElementById("employee").value;
+        var item = document.getElementById("item").value;
+        var quantity = parseInt(document.getElementById("quantity").value);
+
+        if (!employee || quantity <= 0 || isNaN(quantity)) return;
+
+        google.script.run.withSuccessHandler(function() {
+          alert("Transaction submitted successfully!");
+          document.getElementById("quantity").value = 1;
+          updateTotal();
+        }).submitTransaction(employee, item, quantity);
+      }
+    </script>
+  </body>
+</html>
